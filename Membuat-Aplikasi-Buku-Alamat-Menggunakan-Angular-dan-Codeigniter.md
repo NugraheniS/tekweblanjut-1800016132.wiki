@@ -151,6 +151,35 @@ Sehingga hasilnya seperti berikut :
 
 ### Membuat API menggunakan Codeigniter
 
+#### Instalasi Codeigniter
+Framework PHP yang akan digunakan untuk membuat API adalah Codeigniter. Hal ini dipilih untuk memangkas beberapa proses yang harus dibangun jika menggunakan PHP yang dibangun dari awal. Berikut langkah untuk membuat API menggunakan Codeigniter :  
+
+1. Unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi lalu 
+   pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+
+2. Pastikan isi folder rest-api seperti berikut :
+
+#### Mengatur Koneksi HTTP Angular
+Selanjutnya membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Berikut langkah untuk melakukan pengaturan koneksi HTTP pada angular : 
+
+1. Pasang modul HTTP pada app.module.ts seperti berikut:
+
+2. Selanjutnya membuat api.service.ts dengan menjalankan perintah berikut ini melalui terminal.
+   ```
+   ng g service api
+   ```
+3. Kemudian tuliskan kode pada file api.service.ts.
+
+4. Selanjutnya adalah membuat fungsi pada api.service.ts.
+
+5. Lalu memanggil data pada server melalui komponen app.component.ts dengan menambahkan kode berikut pada file   
+   app.component.ts.
+
+6. Kemudian jalankan aplikasi Angular lalu periksa halaman console pada browser yaitu pada bagian Network.
+   Jika permintaan data dari aplikasi Angular sudah berjalan dengan baik dan memperoleh response dari server sesuai dengan 
+   yang diharapkan akan muncul seperti berikut :  
+
+
 
 
 

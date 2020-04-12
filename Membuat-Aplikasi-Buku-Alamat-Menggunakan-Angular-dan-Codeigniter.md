@@ -159,8 +159,7 @@ Sehingga seperti berikut :
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/8.0.jpg)
 
-Selanjutnya buat desain card pada **app.component.html**. Dimana gambar pada matListAvatar mengarah pada folder src/assets 
-dan tambahkan gambar sesuai dengan nama avatarnya agar gambar muncul sebagai avatar pada list yang dibuat.
+Selanjutnya buat desain card pada **app.component.html**. Dimana gambar pada `matListAvatar` mengarah pada folder `src/assets`dan tambahkan gambar sesuai dengan nama avatarnya agar gambar muncul sebagai avatar pada list yang dibuat.
 ```
 <div class="container">
 <mat-card>
@@ -233,6 +232,7 @@ Kemudian tambahkan kode pada **app.component.html**.
  </mat-list>
 ```
 
+
 ### 6. Dialog Penambahan Alamat
 
 Selanjutnya menggunakan MatDialog untuk menambahkan data baru dengan menambahkan modul MatDialog, MatFormField, dan MatInput pada **app.module.ts**.
@@ -254,7 +254,7 @@ Selanjutnya menggunakan MatDialog untuk menambahkan data baru dengan menambahkan
  })
 ```
 
-Kemudian buat Component baru untuk membuat desain dialog dengan menuliskan perintah berikut : 
+Kemudian buat komponen baru untuk membuat desain dialog dengan menuliskan perintah berikut : 
 ```
 ng generate component tambah-alamat
 ```
@@ -328,7 +328,7 @@ Selanjutnya membuat desain HTML untuk menambahkan alamat baru pada file **tambah
     <button mat-raised-button color="primary" [mat-dialog-close]="true">Simpan</button>
   </mat-dialog-actions>
 ``` 
-Kemudian tambahkan perintah untuk menampilkan dialog dengan menambahkan kode pada file **app.component.ts **.
+Kemudian tambahkan perintah untuk menampilkan dialog dengan menambahkan kode pada file **app.component.ts**.
 ```
 import { Component } from '@angular/core';
  //import modul dialog
@@ -356,9 +356,9 @@ export class AppComponent {
   	}
 }
 ```
-Perintah tersebut akan memanggil **tambahAlamatComponent** yang akan ditampilkan ke dalam dialog.
+Perintah tersebut akan memanggil `tambahAlamatComponent` yang akan ditampilkan ke dalam dialog.
 
-Setelah itu tambahkan trigger pada tombol TAMBAH ALAMAT pada Toolbar dengan menambahkan perintah   (click)="tambahAlamat()" pada file **app.component.html**.
+Setelah itu tambahkan trigger pada tombol TAMBAH ALAMAT pada Toolbar dengan menambahkan perintah   `(click)="tambahAlamat()"` pada file **app.component.html**.
 ```
  <mat-toolbar color="primary">
   <span>
@@ -453,8 +453,7 @@ Sehingga hasilnya seperti berikut :
 
 #### Membuat Dialog Konfirmasi Hapus Data
 
-Selanjutnya membuat dialog konfirmasi yang diperlukan ketika pengguna akan menghapus data yang berfungsi untuk memastikan bahwa pengguna benar-benar akan menghapus data.  
-Berikut langkah membuat dialog konfirmasinya : 
+Selanjutnya membuat dialog konfirmasi yang diperlukan ketika pengguna akan menghapus data yang berfungsi untuk memastikan bahwa pengguna benar-benar akan menghapus data. Berikut langkah membuat dialog konfirmasinya : 
  
 Langkah pertama buat komponen dialog-konfirmasi menggunakan perintah seperti berikut : 
 ```
@@ -502,39 +501,475 @@ Sehingga hasilnya seperti berikut :
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/10.12.jpg)
 
-### Membuat API menggunakan Codeigniter
+### 8. Membuat API menggunakan Codeigniter
+
+Pada proses ini membutuhkan xampp sebagai web service.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.0.jpg)
 
 #### Instalasi Codeigniter
 Framework PHP yang akan digunakan untuk membuat API adalah Codeigniter. Hal ini dipilih untuk memangkas beberapa proses yang harus dibangun jika menggunakan PHP yang dibangun dari awal. Berikut langkah untuk membuat API menggunakan Codeigniter :  
 
-1. Unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi lalu 
-   pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+Pertama unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstrak file lalu pindahkan pada folder `htdocs` pada XAMPP dan ubah nama folder menjadi `rest-api`.
 
-2. Pastikan isi folder rest-api seperti berikut :
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.2.jpg)
+
+Lalu pastikan isi folder rest-api seperti berikut :
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.3.jpg)
 
 #### Mengatur Koneksi HTTP Angular
 Selanjutnya membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Berikut langkah untuk melakukan pengaturan koneksi HTTP pada angular : 
 
-1. Pasang modul HTTP pada app.module.ts seperti berikut:
+Pertama pasang modul HTTP pada **app.module.ts** seperti berikut:
+ ```
+...
+import { HttpClientModule } from '@angular/common/http';
+.
+.
+.
+@NgModule({
+  declarations: [
+    AppComponent,
+    TambahAlamatComponent,
+    DetailAlamatComponent,
+    DialogKonfirmasiComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    HttpClientModule, //tambahan modul baru
+    ...
+  ],
+  providers: [],
+  bootstrap: [AppComponent],
+  entryComponents:[
+    TambahAlamatComponent,
+    DetailAlamatComponent,
+    DialogKonfirmasiComponent
+  ]
+})
+export class AppModule { }
+ ```
+Selanjutnya membuat **api.service.ts** dengan menjalankan perintah berikut ini melalui terminal.
+```
+ng g service api
+```
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.5.jpg)
 
-2. Selanjutnya membuat api.service.ts dengan menjalankan perintah berikut ini melalui terminal.
-   ```
-   ng g service api
-   ```
-3. Kemudian tuliskan kode pada file api.service.ts.
+Kemudian tuliskan kode pada file **api.service.ts**.
+```
+ import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
 
-4. Selanjutnya adalah membuat fungsi pada api.service.ts.
+  constructor(private http: HttpClient) { }
+}
+```
 
-5. Lalu memanggil data pada server melalui komponen app.component.ts dengan menambahkan kode berikut pada file   
-   app.component.ts.
+Selanjutnya adalah membuat fungsi pada **api.service.ts**.
+```
+...
+  export class ApiService {
+  constructor(private http: HttpClient) { }
+  apiUrl:any='http://localhost/rest-api/index.php/api/';
+  status()
+  {
+      return this.http.get(this.apiUrl+'status');
+  }
+  }
+```
+Lalu memanggil data pada server melalui komponen **app.component.ts** dengan menambahkan kode berikut pada file   
+**app.component.ts**.
+```
+ ...
+ import {ApiService} from './api.service'; //kode tambahan
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  constructor(
+    public dialog:MatDialog,
+    public api:ApiService
+    )
+  {
+    this.getData(); //kode tambahan
+  } 
+    //mengambil data pada server (kode tambahan)
+	getData()
+	{
+		this.api.status().subscribe(res=>{
+			console.log(res);
+		})
+	}
+  .
+  .
+  .
+ }
+```
+Kode `this.getData()` akan dieksekusi ketika halaman tersebut ditampilkan. Kode `this.getData()` akan mengeksekusi fungsi `getData()`. Fungsi tersebut memanggil `this.api` yang sudah dibuat. 
 
-6. Kemudian jalankan aplikasi Angular lalu periksa halaman console pada browser yaitu pada bagian Network.
-   Jika permintaan data dari aplikasi Angular sudah berjalan dengan baik dan memperoleh response dari server sesuai dengan 
-   yang diharapkan akan muncul seperti berikut :  
+Pastikan sudah mengaktifkan Xampp nya.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.9.jpg)
+
+Kemudian jalankan aplikasi Angular lalu periksa halaman console pada browser yaitu pada bagian Network. Jika aplikasi Angular sudah berjalan dengan baik dan respon dari server sudah sesuai akan muncul seperti berikut : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.10.jpg) 
+
+### 9. Menampilkan Data Server
+
+Selanjutnya menampilkan data yang bersumber dari server dan menampilkannya pada aplikasi angular.
+
+#### Menyediakan Data pada API
+Pertama yaitu membuat Mysql database dengan membuat data dummy pada Mysql database. Buka aplikasi `Phpmyadmin` melalui browser dengan alamat `localhost/phpmyadmin`. Kemudian buat database baru dengan nama buku_alamat lalu isikan datanya.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/14.0.jpg)
+
+Selanjutnya menyediakan Data pada API Codeigniter, agar API yang dibuat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter.a Kemudian buka file pada **application/config/database.php** lalu isi `buku_alamat` pada atribut database sesuai dengan nama database sebelumnya.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/14.1.jpg) 
+
+#### Menampilkan Data pada Aplikasi Angular
+Setelah itu menampilkan data pada API dalam daftar alamat yang sudah dibuat sebelumnya. Berikut langkah menampilkan datanya : 
+
+Pertama buka file **api.service.ts** dan tambahkan fungsi berikut : 
+```
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+  apiUrl:any='http://localhost/rest-api/index.php/api/';
+  constructor(private http: HttpClient) { }
+  status()
+  {
+      return this.http.get(this.apiUrl+'status');
+  }
+  baca()
+  {
+    return this.http.get(this.apiUrl+'data');
+  }  
+}
+```
+Lalu update file pada **app.component.ts**.
+Dimana sebelumnya : 
+```
+//Sebelum
+  getData()
+  {
+    this.api.status().subscribe(res=>{
+      console.log(res);
+    })
+  }
+```
+diubah menjadi seperti berikut : 
+```
+dataAlamat:any=[];
+  getData()
+  {
+    this.api.baca().subscribe(res=>{
+      this.dataAlamat=res;
+    })
+  }
+```
+Setelah itu jalankan aplikasi Angular lalu liat pada bagian network data maka akan muncul data yang sudah dibuat pada database sebelumnya.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/14.4.jpg)
+
+Gambar di atas merupakan respon data yang dihasilkan oleh fungsi `getData()`. 
+
+Selanjutnya update file pada **app.component.html** seperti berikut:
+```
+ .
+ .
+ ...
+  <mat-list>
+        <mat-list-item *ngFor="let item of dataAlamat">
+          <img matListAvatar src="assets/avatar.png" alt="...">
+          <h3 matLine> {{item.nama}} </h3>
+          <p matLine>
+          {{item.kota}}           
+          </p>
+          <p matLine>
+            {{item.email}}
+          </p>
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="detailAlamat()">Detail</button>
+            <button mat-menu-item>Edit</button>
+            <button mat-menu-item (click)="konfirmasiHapus()">Delete</button>
+          </mat-menu>
+        </mat-list-item>
+      </mat-list>
+ ...
+```
+Sehingga hasilnya seperti ini, dimana data yang muncul sesuai dengan database yang telah dibuat.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/14.6.jpg)
+
+### 10. Menambahkan Data Baru
+
+Selanjutnya memanfaatkan desain UI dialog atau button tambah alamat untuk menambah data baru ke dalam database. Berikut langkah menambahkan data baru : 
+
+Yang pertama buka **api.service.ts** lalu tambahkan fungsi `simpan(data)`
+```
+simpan(data)
+  {
+    return this.http.post(this.apiUrl+'data',data);
+  } 
+```
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/15.0.jpg)
+
+Fungsi `simpan(data)` akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh API Codeigniter melalui fungsi `data_post()` pada Class `Api.php`.
+
+Kemudian buka file **tambah-alamat.component.ts** lalu sesuaikan penambahan kode berikut :
+```
+import { Component, OnInit } from '@angular/core';
+import { MatDialogRef} from '@angular/material/dialog';
+import {ApiService} from '../api.service';
+@Component({
+  selector: 'app-tambah-alamat',
+  templateUrl: './tambah-alamat.component.html',
+  styleUrls: ['./tambah-alamat.component.css']
+})
+export class TambahAlamatComponent implements OnInit {
+  constructor(public api:ApiService, public dialogRef:MatDialogRef<TambahAlamatComponent>) { }
+  data:any={};
+  ngOnInit() {}  
+  simpan(data)
+  {
+    this.api.simpan(data).subscribe(res=>{
+      this.dialogRef.close(true);
+    })
+  }
+}
+```
+Setelah itu buka file **tambah-alamat.component.html** lalu sesuaikan kode seperti berikut :
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/15.1.jpg)
+
+Dimana menambahkan kode `[(ngModel)]` untuk mengambil data input.
+
+Tambahkan juga fungsi trigger `(click)="simpan(data)"` pada button simpan.
+
+Kemudian buka **app.module.ts** dan tambahkan kode seperti berikut : 
+```
+ ...
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+...
+.
+.
+.
+@NgModule({
+  ...
+  imports: [
+    ...
+    FormsModule,
+    ...
+  ],
+  ...
+})
+export class AppModule { }
+```
+#### Membuat List Daftar Alamat Otomatis Diperbarui
+Setelah itu membuat list daftar alamat otomatis diperbarui dengan membuka file **app.component.ts** lalu sesuaikan kode menjadi seperti berikut :
+```
+...
+ buatAlamat()
+  {
+    const dialogRef = this.dialog.open(TambahAlamatComponent, {
+      width: '450px',      
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      this.getData(); // data diambil lagi dari server saat dialog tertutup
+    });
+  }
+ ...
+```
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/15.5.jpg)
+
+Setelah disimpan maka otomatis data akan diperbarui.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/15.6.jpg)
+
+### 11. Menampilkan Data
+
+Selanjutnya menampilkan detail data yang tersimpan dengan melakukan modifikasi kode agar data yang ditampilkan merupakan data yang sebenarnya. 
+
+Yang pertama ubah trigger dengan menambahkan parameter `item` pada **file app.component.html.**
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/16.0.jpg)
+
+Kemudian buka file **app.component.ts** lalu sesuaikan kodenya seperti berikut :
+```
+ detailAlamat(item)
+  {
+    const dialogRef = this.dialog.open(DetailAlamatComponent, {
+      width: '450px',
+      data:item // tambahan kode
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');     
+    });
+  }
+```
+Dimana atribut `data:item` pada object `dialogRef` akan mengirimkan data item ke komponen dialog detail data.   
+
+Setelah itu buka **detail-alamat.component.ts** lalu sesuaikan kodenya menjadi seperti berikut : 
+```
+import { Component, OnInit, Inject } from '@angular/core';
+import {MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+@Component({
+  selector: 'app-detail-alamat',
+  templateUrl: './detail-alamat.component.html',
+  styleUrls: ['./detail-alamat.component.css'],  
+})
+export class DetailAlamatComponent implements OnInit {
+  constructor(
+    public dialogRef:MatDialogRef<DetailAlamatComponent>,
+    @Inject(MAT_DIALOG_DATA) public data :any
+  ) {}
+  ngOnInit() {
+  }
+}
+```
+Kemudian buka file **detail-alamat.component.html** lalu ubah kode menjadi seperti berikut :
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/16.3.jpg)
+
+Dimana `{{data.nama}}` akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek `data` merupakan nama atribut yang ada pada database.
+
+Seingga hasilnya akan seperti berikut.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/16.4.jpg)
+
+### 12. Memperbarui Data
+
+Selanjutnya memperbarui data menggunakan UI yang sama dengan tambah data. Dimana memodifikasi kode yang ada pada **tambah-alamat.component.ts**.
+
+Yang pertama buka **file app.component.html** lalu pastikan trigger sudah terdapat fungsi `editAlamat(item)`. 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/17.0.jpg)
+
+Kemudian buka **app.component.ts** lalu tambahkan fungsi `editAlamat(data)`.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/17.1.jpg)
+
+Kemudian buka **app.tambah-alamat.component.ts** dan sesuaikan kodenya seperti berikut : 
+```
+import { Component, OnInit, Inject } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import {ApiService} from '../api.service';
+
+@Component({
+  selector: 'app-tambah-alamat',
+  templateUrl: './tambah-alamat.component.html',
+  styleUrls: ['./tambah-alamat.component.css']
+})
+export class TambahAlamatComponent implements OnInit {
+
+  constructor(public api:ApiService, public dialogRef:MatDialogRef<TambahAlamatComponent>, @Inject(MAT_DIALOG_DATA) public itemData:any) {
+    if(itemData != null)
+      {
+        this.data=itemData;
+      }
+   }
+  data:any={};
+
+  ngOnInit() {
+  }
+  simpan(data)
+  {
+    if(data.id == undefined)
+    {
+      this.api.simpan(data).subscribe(res=>{
+        this.dialogRef.close(true);
+      });
+    }else{
+      this.api.ubah(data).subscribe(res=>{
+        this.dialogRef.close(true);
+      })
+    }
+  }
+}
+```
+Kemudian pada **api.service.ts** tambahkan fungsi `ubah(data)`.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/17.3.jpg)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel `itemData` bernilai null. Maka melakukan modifikasi terhadap **file app.component.ts** untuk fungsi `buatAlamat()` agar fungsi `simpan(data)` memiliki dua fungsi.
+
+Lalu sesuaikan kode pada fungsi `buatAlamat()` di **app.component.ts**.
+```
+ {
+    const dialogRef = this.dialog.open(TambahAlamatComponent, {
+      width: '450px',
+      data:null
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      this.getData();
+    });
+  }
+```
+Sehingga hasilnya bisa melakukan perubahan data dan menyimpan perubahan secara otomatis dimana data akan tersimpan sesuai dengan perubahan yang sudah dilakukan.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/17.5.jpg)
+
+### 13. Menghapus Data
+
+Selanjutnya menambahka fungsi penghapusan data dengan memodifikasi fungsi `konfirmasiHapus(id)` yang ada pada **app.component.ts**, seperti berikut.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.0.jpg)
+
+Lalu pada **api.service.ts** tambahan fungsi berikut `hapus(id)`.
+```
+hapus(id){
+    return this.http.delete(this.apiUrl+'data/' + id);
+  }
+```
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.1.jpg)
+
+Setelah itu tambahkan parameter `item.id` pada fungsi `konfirmasiHapus` pada trigger button delete di **app.component.html**.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.2.jpg)
+
+Sehingga hasilnya seperti berikut : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.3.jpg)
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.4.jpg)
+
+### 14. Mendistribusikan Aplikasi ke Website
+
+Terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser dengan menjalankan perintah berikut :
+```
+ng build --base-href ./
+```
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.5.jpg)
+
+Sehingga akan menghasilkan folder dist pada project Angular.
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.6.jpg)
+
+Kemudian pindahkan isi folder tersebut ke dalam folder `htdocs` pada Xampp dan pastikan nama folder pada htdocs adalah `buku-alamat`. 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.7.jpg)
+
+Lalu akses melalui browser dengan alamat `localhost/buku-alamat`. Sehingga hasilnya seperti ini : 
+ 
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.8.jpg)
 
 
 
-
-
-
-   

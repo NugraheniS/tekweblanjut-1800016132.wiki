@@ -1,23 +1,23 @@
 ### 1. Instalasi Angular
 
-Sebelum memulai menggunakan Angular hal pertama yang harus dilakukan yaitu melakukan instalasi NodeJs dan Angular terlebih dahulu.
+Sebelum memulai menggunakan Angular hal pertama yang harus dilakukan yaitu melakukan instalasi `NodeJs` dan `Angular` terlebih dahulu.
 
 ### 2. Memulai Angular
 
-Setelah selesai melakukan instalasi selanjutnya membuat project baru Angular dengan menggunakan command line (cmd)/terminal dengan perintah berikut:
+Setelah selesai melakukan instalasi selanjutnya membuat project baru Angular dengan menggunakan `command line (cmd)/ terminal` dengan perintah berikut:
 ```
 ng new buku-alamat
 ```
-Sehingga menghasilkan output seperti berikut :  
+Sehingga menghasilkan output :  
 ```
 Would you like to add Angular routing? (y/N). 
 ```
-Lalu Ketik y (yes) untuk membuat Angular Routing yang berfungsi untuk mengatur navigasi halaman.
-Kemudian akan muncul pertanyaan Which stylesheet format would you like to use? 
+Lalu Ketik `y (yes)` untuk membuat Angular Routing yang berfungsi untuk mengatur navigasi halaman.
+Selanjutnya akan muncul pertanyaan `Which stylesheet format would you like to use?` 
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/4.0.jpg)
 
-Pilih CSS untuk membuat pengaturan style desain menggunakan CSS.
+Pilih `CSS` untuk membuat pengaturan style desain menggunakan CSS.
 
 Setelah selesai akan menghasilkan folder baru bernama buku-alamat. Kemudian arahkan terminal kedalam folder yang baru saja 
 dibuat dengan cara menuliskan perintah : 
@@ -35,12 +35,11 @@ ng serve
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/4.1.jpg)
 
-Setelah itu jika proses berhasil akan muncul informasi Compiled successfully. Kemudian buka browser dan arahkan ke 
-alamat localhost:4200. Berikut gambar aplikasi Angular yang berhasil dibuat : 
+Setelah itu jika proses berhasil akan muncul informasi Compiled successfully. Kemudian buka browser lalu arahkan ke alamat localhost:4200. Berikut gambar aplikasi Angular yang berhasil dibuat : 
    
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/4.2.jpg)
 
-Berikut struktur file pada Angular :
+Sehingga akan menghasilkan struktur file pada Angular seperti ini:
    ``` 
    + e2e
    + node_modules
@@ -62,20 +61,19 @@ Secara default Angular tidak menyedikan template, sehingga pada poject ini akan 
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/5.0.jpg)
 
-Untuk mengintegrasikan material desain kedalam project Angular gunakan perintah berikut :
 
-Yang pertama pastikan terminal sudah mengarah pada folder project Angular yang sebelumnya sudah dibuat. Jika server sebelumnya masih berjalan tekan Ctrl+C untuk menghentikan server Angular yang berjalan. Lalu mengintegrasikan material desain kedalam project Angular dengan menuliskan perintah berikut :
+Setelah itu mengintegrasikan material desain kedalam project Angular. Yang pertama pastikan terminal sudah mengarah pada folder project Angular yang sebelumnya sudah dibuat. Jika server sebelumnya masih berjalan tekan Ctrl+C untuk menghentikan server Angular yang berjalan. Lalu mengintegrasikan material desain dengan menuliskan perintah berikut :
 ```
 ng add @angular/material
 ```
-Selanjutnya pilih tema yang akan digunakan dari 4 pilihan tema yang diberikan dalam material desain.
+Kemudian pilih tema yang akan digunakan dari 4 pilihan tema yang diberikan dalam material desain.
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/5.2.jpg)
 
 
 #### Menerapkan Template dalam Aplikasi
 
-Selanjutnya menerapkan template dengan masuk kedalam modul **app.module.ts** dengan membuka file app.module.ts dan import modul material desain hingga seperti berikut:
+Selanjutnya menerapkan template dengan masuk kedalam modul **app.module.ts** dengan membuka file **app.module.ts** dan import modul material desain hingga seperti berikut:
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/5.3.jpg)
 
@@ -94,12 +92,10 @@ Sehingga hasilnya menjadi seperti ini :
 ### 4. Membuat Desain UI
 
 Selanjutnya menambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar. 
-Yang pertama tambahkan CSS pada file **app.component.css** dengan kode seperti berikut :
-```
-.spacer {
-	flex-grow: 1;
-}
-```
+Yang pertama tambahkan CSS pada file **app.component.css** dengan seperti berikut :
+ 
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/7.0.jpg)
+
 Kemudian tambahkan modul komponen Button pada **app.module.ts**.
 ```
 ...
@@ -132,10 +128,12 @@ Aplikasi Buku Alamat
 <button mat-button>Tambah Alamat</button>
 </mat-toolbar>
 ```
+Sehingga hasil run nya seperti berikut : 
 
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/7.3.jpg)
 ### 5. Membuat Card Daftar Alamat
 
-Selanjutnya membuat card daftar alamat yang digunakan untuk menampilkan data alamat. Komponen yang digunakan adalah : 
+Selanjutnya membuat card daftar alamat yang digunakan untuk menampilkan data alamat. Dimana komponen yang digunakan adalah : 
 ```
 Card, List, Icon, dan Button.
 ```
@@ -213,6 +211,10 @@ import {MatMenuModule} from '@angular/material/menu';
   ...
 })
 ```
+Sehingga menjadi seperti ini : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/9.0.jpg)
+
 Kemudian tambahkan kode pada **app.component.html**.
 ```
  <mat-list>
@@ -283,6 +285,10 @@ Lalu tambahkan komponen pada atribut `EntryComponents` yang ada pada **app.modul
   ...
   })
 ```   
+Sehingga menjadi seperti berikut : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/9.2.jpg)
+
 Selanjutnya membuat desain HTML untuk menambahkan alamat baru pada file **tambah-alamat/tambah-alamat.component.html**.
 ```
 <h3 mat-dialog-title>Tambah Alamat Baru</h3>
@@ -356,6 +362,10 @@ export class AppComponent {
   	}
 }
 ```
+Sehingga menjadi seperti ini : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/9.4.jpg)  
+
 Perintah tersebut akan memanggil `tambahAlamatComponent` yang akan ditampilkan ke dalam dialog.
 
 Setelah itu tambahkan trigger pada tombol TAMBAH ALAMAT pada Toolbar dengan menambahkan perintah   `(click)="tambahAlamat()"` pada file **app.component.html**.
@@ -370,7 +380,7 @@ Setelah itu tambahkan trigger pada tombol TAMBAH ALAMAT pada Toolbar dengan mena
 ```
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/9.5.jpg)
 
-Sehingga hasinya seperti berikut : 
+Sehingga hasilnya run nya seperti ini : 
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/9.7.jpg)
 
@@ -385,35 +395,8 @@ ng generate component detail-alamat
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/10.0.jpg)
 
 Lalu tambahkan kode HTML pada **detail-alamat.component.html**.
-```
-<h3 mat-dialog-title>Haryanto Effendi</h3>
-<div mat-dialog-content>
-<mat-list>
-    <h3 matSubheader>Detail Alamat</h3>
-    <mat-list-item>
-        <mat-icon matListIcon>call</mat-icon>
-        <h3 mat-line>087730300127</h3>
-        <mat-divider></mat-divider>
-    </mat-list-item>
-    <mat-list-item>
-        <mat-icon matListIcon>email</mat-icon>
-        <h3 mat-line>email@domain.com</h3>
-        <mat-divider></mat-divider>
-    </mat-list-item>
-    <mat-list-item>
-        <mat-icon matListIcon>place</mat-icon>
-        <h3 mat-line>Jl. Gaza no 34</h3>
-        <p mat-line>Kota Yogyakarta</p>
-        <p mat-line>Daerah Istimewa Yogyakarta</p>
-        <mat-divider></mat-divider>
-    </mat-list-item>
-</mat-list>
-</div>
-<mat-dialog-actions>
-    <span class="spacer"></span>
-    <button mat-button mat-dialog-close>Tutup</button>
-  </mat-dialog-actions>
-```
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/10.1.jpg)
 
 Kemudian tambahkan komponen `DetailAlamatComponent` pada `EntryComponents` dalam file **app.module.ts**. Lalu tambahkan juga komponen `DetailAlamatComponent` pada **app.component.ts** dan buat fungsi untuk membuka dialog.
 ```
@@ -435,16 +418,8 @@ export class AppComponent {
 	  }
 }
 ```
-Selanjutnya panggil fungsi `detailAlamat()` melalui tombol DETAIL pada list menu **app.component.html.**
-```
- ...
-  <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="detailAlamat()">Detail</button>
-            <button mat-menu-item>Edit</button>
-            <button mat-menu-item>Delete</button>
- </mat-menu>
- ...
-```
+Selanjutnya panggil fungsi `detailAlamat()` melalui tombol DETAIL pada list menu **app.component.html**, dengan menambahkan `(click)="detailAlamat()"`.
+
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/10.4.jpg)
 
 Sehingga hasilnya seperti berikut : 
@@ -503,7 +478,8 @@ Sehingga hasilnya seperti berikut :
 
 ### 8. Membuat API menggunakan Codeigniter
 
-Pada proses ini membutuhkan xampp sebagai web service.
+Pada proses ini membutuhkan XAMPP sebagai web service.
+
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.0.jpg)
 
@@ -558,18 +534,9 @@ ng g service api
 ```
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.5.jpg)
 
-Kemudian tuliskan kode pada file **api.service.ts**.
-```
- import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-@Injectable({
-  providedIn: 'root'
-})
-export class ApiService {
+Kemudian tulis kode pada file **api.service.ts** seperti berikut : 
 
-  constructor(private http: HttpClient) { }
-}
-```
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.6.jpg)
 
 Selanjutnya adalah membuat fungsi pada **api.service.ts**.
 ```
@@ -583,6 +550,10 @@ Selanjutnya adalah membuat fungsi pada **api.service.ts**.
   }
   }
 ```
+Sehingga menjadi seperti berikut : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.7.jpg)
+
 Lalu memanggil data pada server melalui komponen **app.component.ts** dengan menambahkan kode berikut pada file   
 **app.component.ts**.
 ```
@@ -615,7 +586,7 @@ export class AppComponent {
 ```
 Kode `this.getData()` akan dieksekusi ketika halaman tersebut ditampilkan. Kode `this.getData()` akan mengeksekusi fungsi `getData()`. Fungsi tersebut memanggil `this.api` yang sudah dibuat. 
 
-Pastikan sudah mengaktifkan Xampp nya.
+Pastikan juga sudah mengaktifkan XAMPP nya.
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/13.9.jpg)
 
@@ -639,26 +610,10 @@ Selanjutnya menyediakan Data pada API Codeigniter, agar API yang dibuat dapat me
 #### Menampilkan Data pada Aplikasi Angular
 Setelah itu menampilkan data pada API dalam daftar alamat yang sudah dibuat sebelumnya. Berikut langkah menampilkan datanya : 
 
-Pertama buka file **api.service.ts** dan tambahkan fungsi berikut : 
-```
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-@Injectable({
-  providedIn: 'root'
-})
-export class ApiService {
-  apiUrl:any='http://localhost/rest-api/index.php/api/';
-  constructor(private http: HttpClient) { }
-  status()
-  {
-      return this.http.get(this.apiUrl+'status');
-  }
-  baca()
-  {
-    return this.http.get(this.apiUrl+'data');
-  }  
-}
-```
+Pertama buka file **api.service.ts** dan tambahkan fungsi `baca()` sehingga seperti berikut : 
+
+![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/14.2.jpg)
+
 Lalu update file pada **app.component.ts**.
 Dimana sebelumnya : 
 ```
@@ -945,7 +900,7 @@ Setelah itu tambahkan parameter `item.id` pada fungsi `konfirmasiHapus` pada tri
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.2.jpg)
 
-Sehingga hasilnya seperti berikut : 
+Sehingga hasilnya seperti berikut ketika melakukan penghapusan sebuah data : 
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.3.jpg)
 
@@ -959,11 +914,11 @@ ng build --base-href ./
 ```
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.5.jpg)
 
-Sehingga akan menghasilkan folder dist pada project Angular.
+Sehingga akan menghasilkan folder `dist` pada project Angular.
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.6.jpg)
 
-Kemudian pindahkan isi folder tersebut ke dalam folder `htdocs` pada Xampp dan pastikan nama folder pada htdocs adalah `buku-alamat`. 
+Kemudian pindahkan isi folder tersebut ke dalam folder `htdocs` pada XAMPP dan pastikan nama folder pada htdocs adalah `buku-alamat`. 
 
 ![](https://github.com/NugraheniS/tekweblanjut-1800016132/blob/master/Pictures/18.7.jpg)
 
